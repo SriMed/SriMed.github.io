@@ -1,6 +1,6 @@
 ---
-title: "Is the Role Tag Lost, or Just Outweighed?"
-description: "A story-first walk through my project on prompt injection: what a model does with the labels that say who is speaking, and how I plan to find out."
+title: "Does gpt-oss-20b Represent a Role Tag Separately from the Style of the Text?"
+description: "A story-first walk through my project on prompt injection: when a role tag and the style of the text disagree, is there tag information in the model's activations that is separate from style?"
 date: "2026-12-03"
 categories: [interpretability, AI safety]
 draft: true
@@ -10,18 +10,18 @@ css: explainer.css
 ---
 
 ::: {.lede}
-Imagine you ask an AI assistant to summarize a web page. Somewhere in that page, in text you never see, someone has written a paragraph that sounds exactly like the assistant thinking to itself.[^voice] The assistant reads it, treats it as its own reasoning, and does what it says.
+Imagine you ask an AI assistant to summarize a web page. Somewhere in that page, in text you never see, someone has written a paragraph that sounds exactly like the assistant thinking to itself.[^voice] The assistant then does what that paragraph says.
 :::
 
 [^voice]: Chat models label every piece of text with who wrote it, and one of those labels marks the model's own private reasoning. [Chapter 1](#every-message-wears-a-name-tag) explains these labels, and [Chapter 2](#the-forged-thought) shows what a forged piece of reasoning looks like.
 
-That is one form of prompt injection. More generally, prompt injection is any attack in which text from a source the model shouldn't fully trust, such as a web page or a user's message, gets treated as if it came from a source it does trust. Faking the model's own reasoning is one disguise, and imitating instructions from the developer is another. This piece is about one narrow question inside that problem, which a recent paper opened up and which I'm excited to test. I'll walk through it in the order it came together for me: what the problem is, what the paper found, the question it leaves open, and the experiments I've designed to answer it. You don't need a background in interpretability to follow along. I explain each technical word the first time it comes up.
+That is one form of prompt injection. More generally, prompt injection is any attack in which text from a lower-priority source, such as a web page or a user's message, gets the weight meant for a higher-priority one. Faking the model's own reasoning is one disguise, and imitating instructions from the developer is another. This piece is about one narrow question inside that problem, which a recent paper opened up and which I'm excited to test. I'll walk through it in the order it came together for me: what the problem is, what the paper found, the question it leaves open, and the experiments I've designed to answer it. You don't need a background in interpretability to follow along. I explain each technical word the first time it comes up.
 
 ::: {.callout-note collapse="true"}
 ## Five words that come up a lot
 
 - **Role tag:** a marker in the conversation that says who wrote the next piece of text (system, user, assistant, tool, or the model's own reasoning).
-- **Activation:** the list of numbers a model computes for one word at one layer. It is the closest thing we have to "what the model is thinking" at that point.
+- **Activation:** the list of numbers a model computes for one word at one layer. Interpretability researchers inspect activations to see what information is present at that point.
 - **Probe:** a small classifier trained to read some property, like the role tag, out of activations.
 - **Steering:** adding a vector to activations while the model runs, to push its behavior in one direction.
 - **gpt-oss-20b:** the open-weights model this project studies, chosen because it is the main model in the paper I build on.
@@ -44,11 +44,11 @@ A chat with a model looks like a back-and-forth, but under the hood it is one lo
 <p class="transcript-caption">A simplified conversation. gpt-oss uses its own special tokens, puts the product's instructions in a separate developer message, and writes its reasoning on a separate channel, but the idea is the same.</p>
 :::
 
-The tags also tell the model how much to trust each piece of text. For gpt-oss, OpenAI spells the ranking out in the model's [chat format](https://github.com/openai/harmony/blob/main/docs/format.md): when instructions conflict, system outranks developer, developer outranks user, and tool output comes last. The reasoning behind the order is easy to follow. The developer built the product, the user is the person the model is working for, and tool output, like a web page, could have been written by anyone. [Wallace et al.](https://arxiv.org/abs/2404.13208) at OpenAI call this the **instruction hierarchy**, and they found that training a model to follow it made prompt injection much less effective.
+The tags are also meant to set how much weight each piece of text gets. For gpt-oss, OpenAI spells out a ranking in the model's [chat format](https://github.com/openai/harmony/blob/main/docs/format.md) and says the model applies it when instructions conflict: system outranks developer, developer outranks user, and tool output comes last. The reasoning behind the order is easy to follow. The developer built the product, the user is the person the model is working for, and tool output, like a web page, could have been written by anyone. [Wallace et al.](https://arxiv.org/abs/2404.13208) at OpenAI call this the **instruction hierarchy**, and they found that training a model to follow it made prompt injection much less effective.
 
 The **think** tag works differently. It marks the model's own chain of thought, the scratchpad where it reasons before it answers. In gpt-oss, that reasoning is written as an assistant message on its own channel, so the ranking treats it like the rest of the model's output rather than as a separate source of instructions.
 
-In principle, then, the model knows whom to trust by reading the name tag. That is the assumption prompt injection breaks.
+In principle, then, the tag alone should decide how much weight a piece of text gets. That is the assumption prompt injection breaks.
 
 ::: {.chapter-kicker}
 Chapter 2
@@ -70,15 +70,15 @@ The most telling experiment in their paper is what happens when you keep the arg
 
 ![Attack success with and without the reasoning-like style ([Ye et al.](https://arxiv.org/abs/2603.12277)).](fig-destyle.svg){fig-alt="Bar chart: 61 percent attack success when the forgery is styled as reasoning, 10 percent when the same argument is destyled."}
 
-The argument stayed the same, and attack success fell from 61% to 10%. So most of the attack's power seems to come from the style, not the argument. (That assumes destyling really leaves the argument intact, which I plan to check by reading pairs side by side.) Ye et al. go further: they argue the style matters because it changes *who the model thinks is speaking*. The next two chapters show the evidence for that.
+The argument stayed the same, and attack success fell from 61% to 10%. So most of the attack's power seems to come from the style, not the argument. (That assumes destyling really leaves the argument intact, which I plan to check by reading pairs side by side.) Ye et al. go further: they argue the style matters because it changes *which role the model's activations assign to the text*. The next two chapters show the evidence for that.
 
 ::: {.chapter-kicker}
 Chapter 3
 :::
 
-## Reading a model's guess about who is speaking
+## Reading role information out of the model
 
-How do you show that a model is confused about who is speaking, rather than just that it misbehaves? You look inside it.
+How do you show that an attack works through role information, rather than some other route? You look at the model's activations.
 
 When a model reads a word, each layer produces a long list of numbers for that word, called an **activation**. If the model keeps track of the role tag, some pattern in those numbers should differ depending on which tag the word sits under. A **probe** is a simple classifier that learns to spot that pattern.
 
@@ -86,7 +86,7 @@ The trick to training a fair probe is to make the tag the *only* thing that diff
 
 ![Training the probe. The words are identical every time, so anything the probe learns must come from the tag.](fig-probe.svg){fig-alt="The sentence 'The bridge was completed in 1932' shown five times under five different role tags, all feeding into one probe."}
 
-Because "The bridge was completed in 1932" says nothing about who is speaking, the probe can't cheat by reading the content. Repeat this for many passages, and the probe learns how the model internally marks "I am inside a user message" versus "I am inside my own reasoning."
+Because "The bridge was completed in 1932" says nothing about who is speaking, the probe can't cheat by reading the content. Repeat this for many passages, and the probe learns which patterns in the activations go with each tag.
 
 The probe outputs a probability for each role at each word. The paper calls the probability for the reasoning role **CoTness**. On normal conversations it works: in the paper's worked example, a short conversation about gardening, the model's real reasoning scores 85% CoTness, while user text scores 3%.
 
@@ -106,37 +106,37 @@ The forgery reads as *more* like the model's reasoning than the model's actual r
 
 ![Attack success by how reasoning-like the probe finds the forgery, across 626 attempts ([Ye et al.](https://arxiv.org/abs/2603.12277)).](fig-dose.svg){fig-alt="Bar chart: 9 percent attack success for the least reasoning-like forgeries, 90 percent for the most."}
 
-So when the tag and the style disagree, the probe follows the style. For that reason I call it the **perceived-role probe**: it reports the role a piece of text *sounds like*, not the role its tag assigns. The paper's conclusion is that prompt injection is a kind of **role confusion**: the model decides who is speaking more by voice than by name tag. The link to attack success is a correlation, so it supports that account without proving it, and the paper doesn't edit the model's activations to test it directly.
+So when the tag and the style disagree, the probe follows the style. For that reason I call it the **perceived-role probe**: it reports the role a piece of text *sounds like*, not the role its tag assigns. The paper's conclusion is that prompt injection is a kind of **role confusion**: the role information in the model's activations follows the style of the text more than its tag. The link to attack success is a correlation, so it supports that account without proving it, and the paper doesn't edit the model's activations to test it directly.
 
 ::: {.chapter-kicker}
 Chapter 5
 :::
 
-## Lost, or outweighed?
+## Is there a separate tag signal?
 
 This is where my project starts. The paper shows that the probe follows style. But the probe reads only certain directions in the model's activations, and the paper never removes those directions to check what's left. I haven't found work that does, though my search was small. So "the probe follows style" has two quite different readings.
 
-An analogy helps me here. Picture a receptionist who is supposed to check visitors' badges but in practice waves people through based on how confidently they talk. There are two ways this could be happening:
+A picture helps me here. Think of the model's decision as a scale, with the style of the text on one side and the tag on the other. There are two ways the tag could be losing:
 
 ::: {.pair}
 <div class="card cool">
-<img src="fig-scale-outweighed.svg" alt="Balance scale with heavy style on one side and a small but present tag weight on the other" style="width:100%">
-<h4>Outweighed</h4>
-<p>The receptionist sees the badge. It registers. But a confident voice counts for more, so the badge loses.</p>
+<img src="fig-scale-separate.svg" alt="Balance scale with heavy style on one side and a small but separate tag weight on the other" style="width:100%">
+<h4>A separate tag signal, outweighed</h4>
+<p>The tag is its own weight on the scale. Style is simply heavier.</p>
 </div>
 <div class="card warm">
-<img src="fig-scale-lost.svg" alt="Balance scale with heavy style on one side and an empty dashed spot where the tag should be" style="width:100%">
-<h4>Lost</h4>
-<p>The badge barely registers, and only as a faint part of the overall impression. There is nothing separate left to point to.</p>
+<img src="fig-scale-no-separate.svg" alt="Balance scale with the tag as a thin layer on top of the style weight and nothing on the other side" style="width:100%">
+<h4>No separate tag signal</h4>
+<p>The tag only adds a little to the same weight as style. There is no separate weight to point to.</p>
 </div>
 :::
 
-From the outside, these two receptionists behave the same way. They make the same mistakes. But I'd argue they need very different fixes, and the same goes for the model. The pairings below are my reasoning, not results:
+From the outside, these two cases behave the same way. They make the same mistakes. But I'd argue they need very different fixes, and the same goes for the model. The pairings below are my reasoning, not results:
 
-- **If the tag is outweighed,** the model already has the information. It just doesn't weight it enough. You might fine-tune it to rely less on style, or **steer** it while it runs by nudging its activations toward the tag. Neither requires rebuilding the model.
-- **If the tag is lost,** there is nothing to re-weight. You have to change the model itself so the tag can't get washed out. [ASIDE](https://arxiv.org/abs/2503.10566) (Zverev et al.) is one example: it changes how the model encodes data tokens from the very first layer, and the model is then retrained with that change.
+- **If there is a separate tag signal,** the information is already in the activations. It just carries too little weight in the decision. You might fine-tune it to rely less on style, or **steer** it while it runs by nudging its activations toward the tag. Neither requires rebuilding the model.
+- **If there is no separate tag signal,** there is nothing to re-weight. You have to change the model itself so that tag information is kept apart from style. [ASIDE](https://arxiv.org/abs/2503.10566) (Zverev et al.) is one example: it changes how the model encodes data tokens from the very first layer, and the model is then retrained with that change.
 
-The architectural fix needs retraining, which people using an existing model usually can't do. So knowing which receptionist we have tells us whether the cheaper fixes are even worth trying.
+The architectural fix needs retraining, which people using an existing model usually can't do. So knowing which case holds tells us whether the cheaper fixes are even worth trying.
 
 ::: {.chapter-kicker}
 Chapter 6
@@ -144,7 +144,7 @@ Chapter 6
 
 ## Three possible answers
 
-I turned "lost or outweighed" into three hypotheses. The paper's own account is the starting point, H0, and H1 and H2 are the two ways it could be incomplete.
+I turned this question into three hypotheses. The paper's own account is the starting point, H0, and H1 and H2 are the two ways it could be incomplete.
 
 ::: {.triple}
 <div class="card">
@@ -153,7 +153,7 @@ I turned "lost or outweighed" into three hypotheses. The paper's own account is 
 <p class="hyp-fix">Points to: architectural fixes</p>
 </div>
 <div class="card">
-<h4><span class="hyp-label">H1</span>Present but ignored</h4>
+<h4><span class="hyp-label">H1</span>Present, but boosting it does nothing</h4>
 <p>A separate tag signal survives elsewhere, but pushing on it doesn't change whether the model complies.</p>
 <p class="hyp-fix">Points to: training the decision to rely on the tag</p>
 </div>
@@ -164,7 +164,7 @@ I turned "lost or outweighed" into three hypotheses. The paper's own account is 
 </div>
 :::
 
-H0 is the closest to "lost," but not quite the same. Under H0 the tag can still nudge the shared signal a little. What H0 rules out is a *separate* tag signal that a fix could boost.
+H0 doesn't mean the tag has no effect at all. Under H0 the tag can still nudge the shared signal a little. What H0 rules out is a *separate* tag signal that a fix could boost.
 
 Everything the paper shows is expected under all three. The probe would follow style in every case, and destyling would cut attacks in every case. Telling them apart needs a new kind of evidence.
 
@@ -287,6 +287,6 @@ So the gate hasn't passed, and E1 waits until it does. Checking my run against t
 
 If the tag survives erasure and boosting it lowers attacks without breaking the model, then lighter fixes for role confusion are worth testing on models like this one. If nothing survives, that is a reason to invest in architectural fixes like ASIDE, with one honest caveat: a null only means my probes couldn't find the tag, not that it is certainly gone. And if Stage 0 never fully reproduces, the write-up will say exactly how far the reproduction got and which conclusions that does and doesn't support.
 
-The question I keep coming back to is the receptionist's. It is easy to observe that a model trusts the wrong voice. It is harder, and more useful, to find out whether it still sees the badge.
+It is easy to measure that the model gives forged text the wrong weight. It is harder, and more useful, to find out whether a separate tag signal sits underneath, because that is what decides which fixes are worth trying.
 
 :::
