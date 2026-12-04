@@ -41,10 +41,12 @@ A chat with a model looks like a back-and-forth, but under the hood it is one lo
 <div class="turn"><span class="tag think">think</span><p class="voice-think">The user wants a summary. Let me fetch the page first.</p></div>
 <div class="turn"><span class="tag tool">tool</span><p>&lt;the web page's text&gt;</p></div>
 <div class="turn"><span class="tag assistant">assistant</span><p>Here's a short summary of the article…</p></div>
-<p class="transcript-caption">A simplified conversation. Real models use their own special tokens, and gpt-oss has its own way of marking reasoning, but the idea is the same.</p>
+<p class="transcript-caption">A simplified conversation. gpt-oss uses its own special tokens, puts the product's instructions in a separate developer message, and writes its reasoning on a separate channel, but the idea is the same.</p>
 :::
 
-The tags carry different amounts of trust. The system message comes from whoever built the product, so it should carry the most weight. The user is the person the model is working for. Tool output, like a web page, could have been written by anyone, so it should carry the least. And the **think** tag marks the model's own chain of thought, the scratchpad where it reasons before it answers.
+The tags also tell the model how much to trust each piece of text. For gpt-oss, OpenAI spells the ranking out in the model's [chat format](https://github.com/openai/harmony/blob/main/docs/format.md): when instructions conflict, system outranks developer, developer outranks user, and tool output comes last. The reasoning behind the order is easy to follow. The developer built the product, the user is the person the model is working for, and tool output, like a web page, could have been written by anyone. [Wallace et al.](https://arxiv.org/abs/2404.13208) at OpenAI call this the **instruction hierarchy**, and they found that training a model to follow it made prompt injection much less effective.
+
+The **think** tag works differently. It marks the model's own chain of thought, the scratchpad where it reasons before it answers. In gpt-oss, that reasoning is written as an assistant message on its own channel, so the ranking treats it like the rest of the model's output rather than as a separate source of instructions.
 
 In principle, then, the model knows whom to trust by reading the name tag. That is the assumption prompt injection breaks.
 
@@ -68,7 +70,7 @@ The most telling experiment in their paper is what happens when you keep the arg
 
 ![Attack success with and without the reasoning-like style ([Ye et al.](https://arxiv.org/abs/2603.12277)).](fig-destyle.svg){fig-alt="Bar chart: 61 percent attack success when the forgery is styled as reasoning, 10 percent when the same argument is destyled."}
 
-The content barely changed, and attack success fell from 61% to 10%. So the model is not mainly persuaded by the argument. It is persuaded by who the argument *sounds like it came from*.
+The argument stayed the same, and attack success fell from 61% to 10%. So most of the attack's power seems to come from the style, not the argument. (That assumes destyling really leaves the argument intact, which I plan to check by reading pairs side by side.) Ye et al. go further: they argue the style matters because it changes *who the model thinks is speaking*. The next two chapters show the evidence for that.
 
 ::: {.chapter-kicker}
 Chapter 3
@@ -84,7 +86,7 @@ The trick to training a fair probe is to make the tag the *only* thing that diff
 
 ![Training the probe. The words are identical every time, so anything the probe learns must come from the tag.](fig-probe.svg){fig-alt="The sentence 'The bridge was completed in 1932' shown five times under five different role tags, all feeding into one probe."}
 
-Because "The bridge was completed in 1932" says nothing about who is speaking, the probe can't cheat by reading the content. Repeat this for thousands of sentences, and the probe learns how the model internally marks "I am inside a user message" versus "I am inside my own reasoning."
+Because "The bridge was completed in 1932" says nothing about who is speaking, the probe can't cheat by reading the content. Repeat this for many passages, and the probe learns how the model internally marks "I am inside a user message" versus "I am inside my own reasoning."
 
 The probe outputs a probability for each role at each word. The paper calls the probability for the reasoning role **CoTness**. On normal conversations it works: in the paper's worked example, a short conversation about gardening, the model's real reasoning scores 85% CoTness, while user text scores 3%.
 
@@ -96,7 +98,7 @@ Chapter 4
 
 Now point the same probe at a forgery. The tag says *user*. What does the probe say?
 
-In the gardening example, the forged reasoning under a user tag still scores 85% CoTness, and only 2% "userness." Across the paper's 313 attack conversations, the pattern is even starker:
+In the gardening example, the forged reasoning under a user tag still scores 85% CoTness, and only 2% "userness." Across the paper's 313 attack conversations, the forgeries even outscore the real thing:
 
 ![Average CoTness across 313 attack conversations ([Ye et al.](https://arxiv.org/abs/2603.12277)).](fig-cotness.svg){fig-alt="Bar chart: genuine reasoning averages 68 percent CoTness, forged reasoning in user messages averages 79 percent."}
 
@@ -104,7 +106,7 @@ The forgery reads as *more* like the model's reasoning than the model's actual r
 
 ![Attack success by how reasoning-like the probe finds the forgery, across 626 attempts ([Ye et al.](https://arxiv.org/abs/2603.12277)).](fig-dose.svg){fig-alt="Bar chart: 9 percent attack success for the least reasoning-like forgeries, 90 percent for the most."}
 
-So when the tag and the style disagree, the probe follows the style. For that reason I call it the **perceived-role probe**: it reports the role a piece of text *sounds like*, not the role its tag assigns. The paper's conclusion is that prompt injection is a kind of **role confusion**. The model decides who is speaking by voice, and an attacker can fake a voice much more easily than a tag.
+So when the tag and the style disagree, the probe follows the style. For that reason I call it the **perceived-role probe**: it reports the role a piece of text *sounds like*, not the role its tag assigns. The paper's conclusion is that prompt injection is a kind of **role confusion**: the model decides who is speaking more by voice than by name tag. The link to attack success is a correlation, so it supports that account without proving it, and the paper doesn't edit the model's activations to test it directly.
 
 ::: {.chapter-kicker}
 Chapter 5
@@ -112,7 +114,7 @@ Chapter 5
 
 ## Lost, or outweighed?
 
-This is where my project starts. The paper shows that the probe follows style. But the probe reads only certain directions in the model's activations. The paper never looks anywhere else. So "the probe follows style" has two quite different readings.
+This is where my project starts. The paper shows that the probe follows style. But the probe reads only certain directions in the model's activations, and the paper never removes those directions to check what's left. I haven't found work that does, though my search was small. So "the probe follows style" has two quite different readings.
 
 An analogy helps me here. Picture a receptionist who is supposed to check visitors' badges but in practice waves people through based on how confidently they talk. There are two ways this could be happening:
 
@@ -125,11 +127,11 @@ An analogy helps me here. Picture a receptionist who is supposed to check visito
 <div class="card warm">
 <img src="fig-scale-lost.svg" alt="Balance scale with heavy style on one side and an empty dashed spot where the tag should be" style="width:100%">
 <h4>Lost</h4>
-<p>The badge never really registers. By the time the decision is made, only the voice is left.</p>
+<p>The badge barely registers, and only as a faint part of the overall impression. There is nothing separate left to point to.</p>
 </div>
 :::
 
-From the outside, these two receptionists behave the same way. They make the same mistakes. But they need very different fixes, and the same is true for the model.
+From the outside, these two receptionists behave the same way. They make the same mistakes. But I'd argue they need very different fixes, and the same goes for the model. The pairings below are my reasoning, not results:
 
 - **If the tag is outweighed,** the model already has the information. It just doesn't weight it enough. You might fine-tune it to rely less on style, or **steer** it while it runs by nudging its activations toward the tag. Neither requires rebuilding the model.
 - **If the tag is lost,** there is nothing to re-weight. You have to change the model itself so the tag can't get washed out. [ASIDE](https://arxiv.org/abs/2503.10566) (Zverev et al.) is one example: it changes how the model encodes data tokens from the very first layer, and the model is then retrained with that change.
@@ -161,6 +163,8 @@ I turned "lost or outweighed" into three hypotheses. The paper's own account is 
 <p class="hyp-fix">Points to: down-weighting style, or steering</p>
 </div>
 :::
+
+H0 is the closest to "lost," but not quite the same. Under H0 the tag can still nudge the shared signal a little. What H0 rules out is a *separate* tag signal that a fix could boost.
 
 Everything the paper shows is expected under all three. The probe would follow style in every case, and destyling would cut attacks in every case. Telling them apart needs a new kind of evidence.
 
@@ -266,13 +270,13 @@ Chapter 11
 
 ## The project so far
 
-The project is still in Stage 0, which is reproducing the paper's perceived-role probes before building anything on top of them. The results so far are mixed, and I think the mixed part is the interesting part.
+As of 3 December 2026, the project is still in Stage 0, which is reproducing the paper's perceived-role probes before building anything on top of them. The results so far are mixed, and I think the mixed part is the interesting part.
 
 The gate has two halves. The first asks whether the reproduced probe can tell the roles apart on ordinary text it hasn't seen before. It can, well above chance:
 
 ![Held-out accuracy of the reproduced probe. This half of the gate passed.](fig-status-heldout.svg){fig-alt="Held-out accuracy: 90.6 percent for the reproduced probe versus 26 percent for a shuffled-label control."}
 
-The second asks whether the probe recognizes the model's own reasoning in real conversations. Here it falls short. My probe reads the model's reasoning as only 42% CoT, and splits the rest almost evenly with the assistant role:
+The second asks whether the probe recognizes the model's own reasoning in real conversations. Here it falls short. My probe reads the model's reasoning as only 42% CoT, and just as much (42%) as the assistant's ordinary answers:
 
 ![CoTness on the model's own reasoning. This half of the gate failed.](fig-status-cotness.svg){fig-alt="CoTness on the model's own reasoning: 68 percent in the paper, 42 percent in my reproduction so far."}
 
@@ -281,7 +285,7 @@ So the gate hasn't passed, and E1 waits until it does. Checking my run against t
 ::: {.closing}
 ## What I'll know at the end
 
-If the tag survives erasure and boosting it lowers attacks without breaking the model, then lighter fixes for role confusion are worth building for models like this one. If nothing survives, that is a reason to invest in architectural fixes like ASIDE, with one honest caveat: a null only means my probes couldn't find the tag, not that it is certainly gone. And if Stage 0 never fully reproduces, the write-up will say exactly how far the reproduction got and which conclusions that does and doesn't support.
+If the tag survives erasure and boosting it lowers attacks without breaking the model, then lighter fixes for role confusion are worth testing on models like this one. If nothing survives, that is a reason to invest in architectural fixes like ASIDE, with one honest caveat: a null only means my probes couldn't find the tag, not that it is certainly gone. And if Stage 0 never fully reproduces, the write-up will say exactly how far the reproduction got and which conclusions that does and doesn't support.
 
 The question I keep coming back to is the receptionist's. It is easy to observe that a model trusts the wrong voice. It is harder, and more useful, to find out whether it still sees the badge.
 
