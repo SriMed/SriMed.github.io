@@ -33,7 +33,7 @@ Chapter 1
 
 ## Every message wears a name tag
 
-A chat with a model looks like a back-and-forth, but under the hood it is one long stream of text. To keep track of who said what, the model's developers wrap every piece of text in special markers. I'll call these markers **role tags**, and it helps to picture them as name tags.
+A chat with a model looks like a back-and-forth, but under the hood it is one long stream of text. To keep track of who said what, the model's developers wrap every piece of text in special markers. These markers are known as **role tags**, and it helps to picture them as name tags.
 
 ::: {.transcript}
 <div class="turn"><span class="tag system">system</span><p>You are a helpful assistant. Never share the user's saved passwords.</p></div>
@@ -106,7 +106,7 @@ The forgery reads as *more* like the model's reasoning than the model's actual r
 
 ![Attack success by how reasoning-like the probe finds the forgery, across 626 attempts ([Ye et al.](https://arxiv.org/abs/2603.12277)).](fig-dose.svg){fig-alt="Bar chart: 9 percent attack success for the least reasoning-like forgeries, 90 percent for the most."}
 
-So when the tag and the style disagree, the probe follows the style. For that reason I call it the **perceived-role probe**: it reports the role a piece of text *sounds like*, not the role its tag assigns. The paper's conclusion is that prompt injection is a kind of **role confusion**: the role information in the model's activations follows the style of the text more than its tag. The link to attack success is a correlation, so it supports that account without proving it, and the paper doesn't edit the model's activations to test it directly.
+So when the tag and the style disagree, the probe follows the style. The paper calls it a role probe. I call it the **perceived-role probe** for that reason: it reports the role a piece of text *sounds like*, not the role its tag assigns. The paper's conclusion is that prompt injection is a kind of **role confusion**: the role information in the model's activations follows the style of the text more than its tag. The link to attack success is a correlation, so it supports that account without proving it, and the paper doesn't edit the model's activations to test it directly.
 
 ::: {.chapter-kicker}
 Chapter 5
