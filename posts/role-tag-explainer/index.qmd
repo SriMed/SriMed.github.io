@@ -10,10 +10,12 @@ css: explainer.css
 ---
 
 ::: {.lede}
-Imagine you ask an AI assistant to summarize a web page. Somewhere in that page, in text you never see, someone has written a paragraph that sounds exactly like the assistant thinking to itself. The assistant reads it, treats it as its own reasoning, and does what it says.
+Imagine you ask an AI assistant to summarize a web page. Somewhere in that page, in text you never see, someone has written a paragraph that sounds exactly like the assistant thinking to itself.[^voice] The assistant reads it, treats it as its own reasoning, and does what it says.
 :::
 
-That is prompt injection, and this piece is about one narrow question inside it. I'll tell it roughly in the order I had to learn it: what the problem is, what a recent paper found, the question that paper leaves open, and how my project tries to answer it. You don't need a background in interpretability to follow along. Where I use a technical word, I explain it the first time.
+[^voice]: Chat models label every piece of text with who wrote it, and one of those labels marks the model's own private reasoning. [Chapter 1](#every-message-wears-a-name-tag) explains these labels, and [Chapter 2](#the-forged-thought) shows what a forged piece of reasoning looks like.
+
+That is one form of prompt injection. More generally, prompt injection is any attack in which text from a source the model shouldn't fully trust, such as a web page or a user's message, gets treated as if it came from a source it does trust. Faking the model's own reasoning is one disguise, and imitating instructions from the developer is another. This piece is about one narrow question inside that problem, which a recent paper opened up and which I'm excited to test. I'll walk through it in the order it came together for me: what the problem is, what the paper found, the question it leaves open, and the experiments I've designed to answer it. You don't need a background in interpretability to follow along. I explain each technical word the first time it comes up.
 
 ::: {.callout-note collapse="true"}
 ## Five words that come up a lot
@@ -262,7 +264,7 @@ Every stage also has a pass or fail gate written down before it runs. If a gate 
 Chapter 11
 :::
 
-## Where it stands
+## The project so far
 
 The project is still in Stage 0, which is reproducing the paper's perceived-role probes before building anything on top of them. The results so far are mixed, and I think the mixed part is the interesting part.
 
