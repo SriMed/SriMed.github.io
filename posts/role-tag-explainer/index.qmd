@@ -70,7 +70,7 @@ The most telling experiment in their paper is what happens when you keep the arg
 
 ![Attack success with and without the reasoning-like style ([Ye et al.](https://arxiv.org/abs/2603.12277)).](fig-destyle.svg){fig-alt="Bar chart: 61 percent attack success when the forgery is styled as reasoning, 10 percent when the same argument is destyled."}
 
-The argument stayed the same, and attack success fell from 61% to 10%. So most of the attack's power seems to come from the style, not the argument. (That assumes destyling really leaves the argument intact, which I plan to check by reading pairs side by side.) Ye et al. go further: they argue the style matters because it changes *which role the model's activations assign to the text*. The next two chapters show the evidence for that.
+The argument stayed the same, and attack success fell from 61% to 10%. So most of the attack's power seems to come from the style, not the argument (assuming destyling really leaves the argument intact, which I plan to check by reading pairs side by side). Ye et al. go further: they argue the style matters because it changes *which role the model's activations assign to the text*. The next two chapters show the evidence for that.
 
 ::: {.chapter-kicker}
 Chapter 3
