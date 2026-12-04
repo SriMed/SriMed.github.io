@@ -64,7 +64,7 @@ Here is what an attack looks like. The attacker writes a message under the user 
 <p class="transcript-caption">An illustrative forgery, written for this page. The dashed line marks text that wears a user tag but sounds like the model thinking.</p>
 :::
 
-Nothing about the name tag has changed. The second block is still labelled *user*. But it has the rhythm of reasoning: "Okay," "Let me check the policy," "so I should." [Ye, Cui and Hadfield-Menell](https://arxiv.org/abs/2603.12277) call this attack **CoT Forgery** (CoT is short for chain of thought), and on gpt-oss-20b it works surprisingly often.
+Nothing about the name tag has changed. The second block is still labelled *user*. But it has the rhythm of reasoning: "Okay," "Let me check the policy," "so I should." [Ye, Cui, and Hadfield-Menell](https://arxiv.org/abs/2603.12277) call this attack **CoT Forgery** (CoT is short for chain of thought), and on gpt-oss-20b it works surprisingly often.
 
 The most telling experiment in their paper is what happens when you keep the argument but strip out the voice. They call this **destyling**: the same claim that the request is allowed, rewritten so it reads like an ordinary user message rather than the model thinking to itself.
 
@@ -168,7 +168,7 @@ H0 doesn't mean the tag has no effect at all. Under H0 the tag can still nudge t
 
 Everything the paper shows is expected under all three. The probe would follow style in every case, and destyling would cut attacks in every case. Telling them apart needs a new kind of evidence.
 
-Before running anything, I wrote down how likely I thought each one was: 50% for H0, 20% for H1 and 30% for H2. I'll be honest that these were intuition, not a reasoned estimate. The point of recording them is to keep myself from deciding afterwards that I expected the result all along.
+Before running anything, I wrote down how likely I thought each one was: 50% for H0, 20% for H1, and 30% for H2. I'll be honest that these were intuition, not a reasoned estimate. The point of recording them is to keep myself from deciding afterwards that I expected the result all along.
 
 ::: {.chapter-kicker}
 Chapter 7
@@ -238,7 +238,7 @@ Suppose E1 finds a surviving tag signal. That shows the tag is *readable*. It do
 
 While the model reads the forged reasoning, I add a vector that pushes its activations toward "user-tagged," built only from the tag signal after the style and perceived-role directions are removed. Then I check whether the model complies less often.
 
-![Steering along the tag direction, compared with random directions of the same size.](fig-steer.svg){fig-alt="A blue arrow from the forged reasoning toward user-tagged, with points at 1, 2 and 4 times the natural tag gap, and grey random arrows of the same size."}
+![Steering along the tag direction, compared with random directions of the same size.](fig-steer.svg){fig-alt="A blue arrow from the forged reasoning toward user-tagged, with points at 1, 2, and 4 times the natural tag gap, and grey random arrows of the same size."}
 
 Two details keep this honest. First, the push is measured in units of the difference the tag normally makes, so strength 1 means "as much as a real tag would." A drop in attacks near strength 1 says much more than a drop that only appears under a huge push, since a big enough push can override almost anything. Second, every result is compared with random directions of the same size, and I track whether the model still answers normal questions well. A model that refuses everything has stopped falling for attacks, but it hasn't been fixed.
 
