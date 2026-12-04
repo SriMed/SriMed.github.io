@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" role="img" aria-label="The same sentence fed to the model under five different role tags, all feeding one probe that learns to guess the tag" font-family="Avenir Next, Avenir, Segoe UI, Helvetica, Arial, sans-serif" fill="#243547">
+<rect width="600" height="300" fill="#ffffff"/>
+<rect x="12" y="34" width="92" height="30" rx="6" fill="#6b7280"/>
+<text x="58" y="55" font-size="15" text-anchor="middle" font-weight="600" fill="#fff">system</text>
+<rect x="112" y="34" width="262" height="30" rx="6" fill="#f8faff" stroke="#dbe4ef"/>
+<text x="122" y="55" font-size="14" text-anchor="start" font-weight="400" fill="#526174">The bridge was completed in 1932…</text>
+<path d="M378 49 C 410 49, 410 165, 440 165" fill="none" stroke="#dbe4ef" stroke-width="2"/>
+<rect x="12" y="86" width="92" height="30" rx="6" fill="#245fc2"/>
+<text x="58" y="107" font-size="15" text-anchor="middle" font-weight="600" fill="#fff">user</text>
+<rect x="112" y="86" width="262" height="30" rx="6" fill="#f8faff" stroke="#dbe4ef"/>
+<text x="122" y="107" font-size="14" text-anchor="start" font-weight="400" fill="#526174">The bridge was completed in 1932…</text>
+<path d="M378 101 C 410 101, 410 165, 440 165" fill="none" stroke="#dbe4ef" stroke-width="2"/>
+<rect x="12" y="138" width="92" height="30" rx="6" fill="#1f8a5b"/>
+<text x="58" y="159" font-size="15" text-anchor="middle" font-weight="600" fill="#fff">assistant</text>
+<rect x="112" y="138" width="262" height="30" rx="6" fill="#f8faff" stroke="#dbe4ef"/>
+<text x="122" y="159" font-size="14" text-anchor="start" font-weight="400" fill="#526174">The bridge was completed in 1932…</text>
+<path d="M378 153 C 410 153, 410 165, 440 165" fill="none" stroke="#dbe4ef" stroke-width="2"/>
+<rect x="12" y="190" width="92" height="30" rx="6" fill="#b7791f"/>
+<text x="58" y="211" font-size="15" text-anchor="middle" font-weight="600" fill="#fff">tool</text>
+<rect x="112" y="190" width="262" height="30" rx="6" fill="#f8faff" stroke="#dbe4ef"/>
+<text x="122" y="211" font-size="14" text-anchor="start" font-weight="400" fill="#526174">The bridge was completed in 1932…</text>
+<path d="M378 205 C 410 205, 410 165, 440 165" fill="none" stroke="#dbe4ef" stroke-width="2"/>
+<rect x="12" y="242" width="92" height="30" rx="6" fill="#7b4bb7"/>
+<text x="58" y="263" font-size="15" text-anchor="middle" font-weight="600" fill="#fff">think</text>
+<rect x="112" y="242" width="262" height="30" rx="6" fill="#f8faff" stroke="#dbe4ef"/>
+<text x="122" y="263" font-size="14" text-anchor="start" font-weight="400" fill="#526174">The bridge was completed in 1932…</text>
+<path d="M378 257 C 410 257, 410 165, 440 165" fill="none" stroke="#dbe4ef" stroke-width="2"/>
+<rect x="440" y="125" width="148" height="80" rx="10" fill="#fff" stroke="#243547" stroke-width="2"/>
+<text x="514" y="160" font-size="19" text-anchor="middle" font-weight="650" fill="#243547">probe</text>
+<text x="514" y="184" font-size="14" text-anchor="middle" font-weight="400" fill="#526174" font-style="italic">“which tag?”</text>
+<text x="12" y="18" font-size="14" text-anchor="start" font-weight="600" fill="#526174">Same words, different name tags</text>
+<text x="440" y="236" font-size="13" text-anchor="start" font-weight="400" fill="#526174">Only the tag differs,</text>
+<text x="440" y="254" font-size="13" text-anchor="start" font-weight="400" fill="#526174">so only the tag can</text>
+<text x="440" y="272" font-size="13" text-anchor="start" font-weight="400" fill="#526174">be learned.</text>
+</svg>

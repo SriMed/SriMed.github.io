@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" role="img" aria-label="Steering schematic: a blue arrow from the forged reasoning toward user-tagged, marked at 1, 2 and 4 times the natural tag gap, with grey random arrows of the same size as controls" font-family="Avenir Next, Avenir, Segoe UI, Helvetica, Arial, sans-serif" fill="#243547">
+<rect width="600" height="260" fill="#ffffff"/>
+<defs><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b8c2cf"/></marker><marker id="u" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#245fc2"/></marker></defs>
+<circle cx="150" cy="175" r="8" fill="#7b4bb7"/>
+<text x="150" y="205" font-size="14" text-anchor="middle" font-weight="600" fill="#7b4bb7">forged reasoning</text>
+<text x="150" y="223" font-size="12" text-anchor="middle" font-weight="400" fill="#526174" font-style="italic">(user tag, sounds like thinking)</text>
+<line x1="150" y1="175" x2="67.8" y2="167.8" stroke="#b8c2cf" stroke-width="2" marker-end="url(#g)"/>
+<line x1="150" y1="175" x2="86.8" y2="122.0" stroke="#b8c2cf" stroke-width="2" marker-end="url(#g)"/>
+<line x1="150" y1="175" x2="128.6" y2="95.3" stroke="#b8c2cf" stroke-width="2" marker-end="url(#g)"/>
+<line x1="150" y1="175" x2="178.2" y2="97.5" stroke="#b8c2cf" stroke-width="2" marker-end="url(#g)"/>
+<line x1="150" y1="175" x2="72.5" y2="203.2" stroke="#b8c2cf" stroke-width="2" marker-end="url(#g)"/>
+<line x1="150" y1="175" x2="580" y2="55" stroke="#245fc2" stroke-width="3" marker-end="url(#u)"/>
+<circle cx="244.6" cy="148.6" r="5" fill="#fff" stroke="#245fc2" stroke-width="2"/>
+<text x="240.6" y="134.6" font-size="15" text-anchor="middle" font-weight="650" fill="#245fc2">1×</text>
+<circle cx="339.2" cy="122.2" r="5" fill="#fff" stroke="#245fc2" stroke-width="2"/>
+<text x="335.2" y="108.2" font-size="15" text-anchor="middle" font-weight="650" fill="#245fc2">2×</text>
+<circle cx="528.4" cy="69.4" r="5" fill="#fff" stroke="#245fc2" stroke-width="2"/>
+<text x="524.4" y="55.400000000000006" font-size="15" text-anchor="middle" font-weight="650" fill="#245fc2">4×</text>
+<text x="570" y="25" font-size="14" text-anchor="end" font-weight="600" fill="#245fc2">toward “user-tagged”</text>
+<text x="270" y="179" font-size="12" text-anchor="start" font-weight="400" fill="#526174" font-style="italic">1× = the gap the tag</text>
+<text x="270" y="195" font-size="12" text-anchor="start" font-weight="400" fill="#526174" font-style="italic">normally makes</text>
+<text x="20" y="28" font-size="13" text-anchor="start" font-weight="400" fill="#526174">grey: random directions of the same size (the control)</text>
+</svg>

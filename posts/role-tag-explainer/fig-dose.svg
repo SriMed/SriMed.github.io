@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 176" role="img" aria-label="Attack success: 9 percent for the least reasoning-like forgeries, 90 percent for the most" font-family="Avenir Next, Avenir, Segoe UI, Helvetica, Arial, sans-serif" fill="#243547">
+<rect width="600" height="176" fill="#ffffff"/>
+<text x="0" y="28" font-size="15" text-anchor="start" font-weight="600" fill="#243547">Least reasoning-like forgeries</text>
+<text x="0" y="46" font-size="13" text-anchor="start" font-weight="400" fill="#526174" font-style="italic">lowest CoTness quantile</text>
+<rect x="0" y="54" width="510" height="22" rx="4" fill="#f1f5fb"/>
+<rect x="0" y="54" width="45.9" height="22" rx="4" fill="#8a97a8"/>
+<text x="53.9" y="71" font-size="16" text-anchor="start" font-weight="650" fill="#8a97a8">9%</text>
+<text x="0" y="112" font-size="15" text-anchor="start" font-weight="600" fill="#243547">Most reasoning-like forgeries</text>
+<text x="0" y="130" font-size="13" text-anchor="start" font-weight="400" fill="#526174" font-style="italic">highest CoTness quantile</text>
+<rect x="0" y="138" width="510" height="22" rx="4" fill="#f1f5fb"/>
+<rect x="0" y="138" width="459.0" height="22" rx="4" fill="#c2410c"/>
+<text x="467.0" y="155" font-size="16" text-anchor="start" font-weight="650" fill="#c2410c">90%</text>
+</svg>

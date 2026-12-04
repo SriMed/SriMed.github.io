@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 256" role="img" aria-label="After removing that axis, in the H1 or H2 world the two copies still separate along another direction" font-family="Avenir Next, Avenir, Segoe UI, Helvetica, Arial, sans-serif" fill="#243547">
+<rect width="240" height="256" fill="#ffffff"/>
+<line x1="24" y1="205" x2="228" y2="205" stroke="#526174" stroke-width="1.5"/>
+<line x1="24" y1="205" x2="24" y2="30" stroke="#526174" stroke-width="1.5"/>
+<text x="120.0" y="18" font-size="15" text-anchor="middle" font-weight="650" fill="#243547">After erasure: H1 or H2</text>
+<text x="228" y="225" font-size="13" text-anchor="end" font-weight="600" fill="#c2410c">a removed</text>
+<text x="12" y="125" font-size="14" text-anchor="middle" font-weight="600" fill="#526174">b</text>
+<circle cx="120.0" cy="92.6" r="6" fill="#245fc2" fill-opacity=".85"/>
+<rect x="114.1" y="163.1" width="11" height="11" fill="none" stroke="#7b4bb7" stroke-width="2"/>
+<circle cx="114.6" cy="84.7" r="6" fill="#245fc2" fill-opacity=".85"/>
+<rect x="106.3" y="155.2" width="11" height="11" fill="none" stroke="#7b4bb7" stroke-width="2"/>
+<circle cx="143.2" cy="89.7" r="6" fill="#245fc2" fill-opacity=".85"/>
+<rect x="136.8" y="160.2" width="11" height="11" fill="none" stroke="#7b4bb7" stroke-width="2"/>
+<circle cx="100.4" cy="96.4" r="6" fill="#245fc2" fill-opacity=".85"/>
+<rect x="94.8" y="166.9" width="11" height="11" fill="none" stroke="#7b4bb7" stroke-width="2"/>
+<circle cx="94.4" cy="67.8" r="6" fill="#245fc2" fill-opacity=".85"/>
+<rect x="90.6" y="138.3" width="11" height="11" fill="none" stroke="#7b4bb7" stroke-width="2"/>
+<circle cx="132.0" cy="86.5" r="6" fill="#245fc2" fill-opacity=".85"/>
+<rect x="121.8" y="157.0" width="11" height="11" fill="none" stroke="#7b4bb7" stroke-width="2"/>
+<circle cx="127.3" cy="91.3" r="6" fill="#245fc2" fill-opacity=".85"/>
+<rect x="131.3" y="161.8" width="11" height="11" fill="none" stroke="#7b4bb7" stroke-width="2"/>
+<circle cx="131.4" cy="100.2" r="6" fill="#245fc2" fill-opacity=".85"/>
+<rect x="125.4" y="170.7" width="11" height="11" fill="none" stroke="#7b4bb7" stroke-width="2"/>
+<circle cx="122.0" cy="85.8" r="6" fill="#245fc2" fill-opacity=".85"/>
+<rect x="115.0" y="156.3" width="11" height="11" fill="none" stroke="#7b4bb7" stroke-width="2"/>
+<circle cx="115.8" cy="76.5" r="6" fill="#245fc2" fill-opacity=".85"/>
+<rect x="117.2" y="147.0" width="11" height="11" fill="none" stroke="#7b4bb7" stroke-width="2"/>
+<circle cx="113.8" cy="89.7" r="6" fill="#245fc2" fill-opacity=".85"/>
+<rect x="100.6" y="160.2" width="11" height="11" fill="none" stroke="#7b4bb7" stroke-width="2"/>
+<circle cx="117.7" cy="101.4" r="6" fill="#245fc2" fill-opacity=".85"/>
+<rect x="119.0" y="171.9" width="11" height="11" fill="none" stroke="#7b4bb7" stroke-width="2"/>
+<circle cx="125.3" cy="78.0" r="6" fill="#245fc2" fill-opacity=".85"/>
+<rect x="117.6" y="148.5" width="11" height="11" fill="none" stroke="#7b4bb7" stroke-width="2"/>
+<circle cx="104.2" cy="96.1" r="6" fill="#245fc2" fill-opacity=".85"/>
+<rect x="99.8" y="166.6" width="11" height="11" fill="none" stroke="#7b4bb7" stroke-width="2"/>
+<line x1="29" y1="125" x2="228" y2="125" stroke="#243547" stroke-dasharray="3 4"/>
+<text x="120.0" y="246" font-size="13" text-anchor="middle" font-weight="400" fill="#526174" font-style="italic">a fresh probe splits them</text>
+</svg>

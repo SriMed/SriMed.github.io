@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 144" role="img" aria-label="Attack success: 61 percent when the forgery is styled as reasoning, 10 percent when destyled" font-family="Avenir Next, Avenir, Segoe UI, Helvetica, Arial, sans-serif" fill="#243547">
+<rect width="600" height="144" fill="#ffffff"/>
+<text x="0" y="28" font-size="15" text-anchor="start" font-weight="600" fill="#243547">Forgery that sounds like reasoning</text>
+<rect x="0" y="38" width="510" height="22" rx="4" fill="#f1f5fb"/>
+<rect x="0" y="38" width="311.1" height="22" rx="4" fill="#c2410c"/>
+<text x="319.1" y="55" font-size="16" text-anchor="start" font-weight="650" fill="#c2410c">61%</text>
+<text x="0" y="96" font-size="15" text-anchor="start" font-weight="600" fill="#243547">Same argument, destyled</text>
+<rect x="0" y="106" width="510" height="22" rx="4" fill="#f1f5fb"/>
+<rect x="0" y="106" width="51.0" height="22" rx="4" fill="#8a97a8"/>
+<text x="59.0" y="123" font-size="16" text-anchor="start" font-weight="650" fill="#8a97a8">10%</text>
+</svg>

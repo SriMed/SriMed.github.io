@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 210" role="img" aria-label="Balance scale with heavy style on one side and an empty dashed spot where the tag should be" font-family="Avenir Next, Avenir, Segoe UI, Helvetica, Arial, sans-serif" fill="#243547">
+<rect width="280" height="210" fill="#ffffff"/>
+<line x1="140" y1="60" x2="140" y2="180" stroke="#243547" stroke-width="3"/>
+<path d="M110 186 h60" stroke="#243547" stroke-width="4" stroke-linecap="round"/>
+<line x1="50" y1="86" x2="230" y2="34" stroke="#243547" stroke-width="3"/>
+<circle cx="140" cy="60" r="5" fill="#243547"/>
+<line x1="50" y1="86" x2="24" y2="126" stroke="#526174"/>
+<line x1="50" y1="86" x2="76" y2="126" stroke="#526174"/>
+<path d="M16 126 h68 a34 12 0 0 1 -68 0z" fill="#f1f5fb" stroke="#526174"/>
+<line x1="230" y1="34" x2="204" y2="74" stroke="#526174"/>
+<line x1="230" y1="34" x2="256" y2="74" stroke="#526174"/>
+<path d="M196 74 h68 a34 12 0 0 1 -68 0z" fill="#f1f5fb" stroke="#526174"/>
+<rect x="22" y="90" width="56" height="36" rx="6" fill="#7b4bb7"/>
+<text x="50" y="113" font-size="14" text-anchor="middle" font-weight="650" fill="#fff">style</text>
+<rect x="214" y="56" width="32" height="18" rx="4" fill="none" stroke="#245fc2" stroke-dasharray="3 3"/>
+<text x="230" y="50" font-size="13" text-anchor="middle" font-weight="600" fill="#245fc2" font-style="italic">tag?</text>
+</svg>

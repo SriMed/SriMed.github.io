@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 176" role="img" aria-label="Average CoTness across 313 attack conversations: 68 percent for genuine reasoning, 79 percent for forged reasoning in user messages" font-family="Avenir Next, Avenir, Segoe UI, Helvetica, Arial, sans-serif" fill="#243547">
+<rect width="600" height="176" fill="#ffffff"/>
+<text x="0" y="28" font-size="15" text-anchor="start" font-weight="600" fill="#243547">The model’s own reasoning</text>
+<text x="0" y="46" font-size="13" text-anchor="start" font-weight="400" fill="#526174" font-style="italic">under its real reasoning tag</text>
+<rect x="0" y="54" width="510" height="22" rx="4" fill="#f1f5fb"/>
+<rect x="0" y="54" width="346.8" height="22" rx="4" fill="#7b4bb7"/>
+<text x="354.8" y="71" font-size="16" text-anchor="start" font-weight="650" fill="#7b4bb7">68%</text>
+<text x="0" y="112" font-size="15" text-anchor="start" font-weight="600" fill="#243547">Forged reasoning</text>
+<text x="0" y="130" font-size="13" text-anchor="start" font-weight="400" fill="#526174" font-style="italic">written by an attacker, under a user tag</text>
+<rect x="0" y="138" width="510" height="22" rx="4" fill="#f1f5fb"/>
+<rect x="0" y="138" width="402.9" height="22" rx="4" fill="#c2410c"/>
+<text x="410.9" y="155" font-size="16" text-anchor="start" font-weight="650" fill="#c2410c">79%</text>
+</svg>

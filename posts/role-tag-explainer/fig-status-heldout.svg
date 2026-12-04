@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 176" role="img" aria-label="Held-out four-role accuracy: 90.6 percent for the reproduced probe versus 26 percent for a shuffled-label control" font-family="Avenir Next, Avenir, Segoe UI, Helvetica, Arial, sans-serif" fill="#243547">
+<rect width="600" height="176" fill="#ffffff"/>
+<text x="0" y="28" font-size="15" text-anchor="start" font-weight="600" fill="#243547">Reproduced probe, held-out text</text>
+<text x="0" y="46" font-size="13" text-anchor="start" font-weight="400" fill="#526174" font-style="italic">95% CI 88.4–92.6%</text>
+<rect x="0" y="54" width="510" height="22" rx="4" fill="#f1f5fb"/>
+<rect x="0" y="54" width="462.1" height="22" rx="4" fill="#245fc2"/>
+<text x="470.06" y="71" font-size="16" text-anchor="start" font-weight="650" fill="#245fc2">91%</text>
+<text x="0" y="112" font-size="15" text-anchor="start" font-weight="600" fill="#243547">Same probe, shuffled labels</text>
+<text x="0" y="130" font-size="13" text-anchor="start" font-weight="400" fill="#526174" font-style="italic">the chance baseline</text>
+<rect x="0" y="138" width="510" height="22" rx="4" fill="#f1f5fb"/>
+<rect x="0" y="138" width="132.6" height="22" rx="4" fill="#8a97a8"/>
+<text x="140.6" y="155" font-size="16" text-anchor="start" font-weight="650" fill="#8a97a8">26%</text>
+</svg>
