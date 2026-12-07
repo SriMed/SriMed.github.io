@@ -28,6 +28,14 @@ This is a home for technical writing, experiments, and questions worth working t
 </nav>
 ```
 
+## Current project
+
+::: {.featured-work}
+### [Role tags and prompt injection in gpt-oss-20b](https://github.com/SriMed/role-tag-probing)
+
+Chat models mark who wrote each piece of text with role tags, and prompt injection works by text getting the weight meant for a more trusted role. When a role tag and the style of the text disagree, is there tag information in the model's activations that is separate from style? This project tests that with probes and steering.
+:::
+
 ## Selected work
 
 ### [RAG Forensics](https://github.com/SriMed/rag-forensics)
