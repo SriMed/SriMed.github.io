@@ -24,10 +24,6 @@ main a { text-underline-offset: 0.2em; }
 .contact-links a:hover { color: $link-color; text-decoration: underline; }
 .contact-links svg { width: 1.05rem; height: 1.05rem; fill: currentColor; flex-shrink: 0; }
 a:focus-visible, button:focus-visible { outline: 3px solid #245fc2; outline-offset: 4px; }
-.featured-work { background: #f8faff; border: 1px solid #dbe4ef; border-left: 4px solid $primary; border-radius: .5rem; padding: 1.25rem 1.5rem; margin: 1rem 0 2.5rem; }
-.featured-work h3 { margin-top: 0; font-size: clamp(1.2rem, 2.6vw, 1.45rem); }
-.featured-work p:last-child { margin-bottom: 0; }
-@media (max-width: 575px) { .featured-work { padding: 1rem; } }
 .reading-intro { font-size: .95rem; font-style: italic; margin: .75rem 0 1.25rem; }
 .reading-list { list-style: none; padding: 0; margin: 0; }
 .reading-item { padding: 1.4rem 0 1.6rem; border-top: 1px solid #dbe4ef; }
